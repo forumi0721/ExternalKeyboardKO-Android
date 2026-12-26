@@ -64,7 +64,8 @@ class SettingsActivity : ComponentActivity() {
                 if (!Settings.canDrawOverlays(this)) {
                     requestOverlayPermission()
                 }
-                if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                if (android.os.Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                     requestNotificationPermission()
                 }
             }
@@ -87,7 +88,8 @@ class SettingsActivity : ComponentActivity() {
      * 알림 권한 요청 메서드 (Android 13 이상)
      */
     fun requestNotificationPermission() {
-        if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+        if (android.os.Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             @Suppress("LocalVariableName") val REQUEST_NOTIFICATION_PERMISSION = 1001
             requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), REQUEST_NOTIFICATION_PERMISSION)
         }
